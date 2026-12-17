@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viper · Projects</title>
+<style>
+:root{--bg:#f2f6f4;--ink:#12261f;--card:#fff;--red:#b5122b;--line:#c5d4cc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1f19;--ink:#e6efea;--card:#172b23;--red:#ff6b7a;--line:#2e4a3e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:4rem 1.25rem}
+h1{font:700 clamp(3rem,12vw,6rem)/1 Georgia,serif;margin:0 0 1rem}
+h2{font:700 1.6rem Georgia,serif;margin:0 0 .5rem}
+a{color:var(--red)}
+.tag{position:relative;background:var(--card);border:1px solid var(--line);padding:2rem 2rem 2rem 4rem;margin:3rem 0;border-radius:4px;clip-path:polygon(2.5rem 0,100% 0,100% 100%,2.5rem 100%,0 calc(100% - 2.5rem),0 2.5rem)}
+.tag::before{content:"";position:absolute;left:1.2rem;top:calc(50% - .5rem);width:1rem;height:1rem;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.links a{display:inline-block;margin-right:1.5rem;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Viper</h1>
+  <p>I work in security operations and build small, useful web tools.</p>
+  <section class="tag">
+    <h2>Secret Santa</h2>
+    <p>A gift exchange app where names are drawn privately. Nobody draws themselves, and even the organizer can’t see who has whom.</p>
+    <p>Built with Next.js, TypeScript, Drizzle, Turso and Tailwind CSS.</p>
+    <p class="links"><a id="live" hidden>Open the app</a><a id="code" hidden>View the code</a></p>
+  </section>
+  <p class="links"><a id="gh" hidden>GitHub</a></p>
+</main>
+<script>
+// Fill these in. A link stays hidden while its value is empty.
+const GITHUB_USER = "";
+const LIVE_URL = "";
+function set(id, url) { if (url) { const a = document.getElementById(id); a.href = url; a.hidden = false; } }
+set("live", LIVE_URL);
+if (GITHUB_USER) {
+  set("gh", "https://github.com/" + GITHUB_USER);
+  set("code", "https://github.com/" + GITHUB_USER + "/secret-santa");
+}
+</script>
+</body>
+</html>
